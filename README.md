@@ -7,6 +7,8 @@ A small Pomodoro timer and clock for the terminal, written in C.
 - Clock mode to show the current time
 - Custom colors
 
+![Alt Text](pics/Clock.png)
+
 ## Build
 
 You need Linux, `gcc`, `make` and a terminal with truecolor support.
@@ -18,7 +20,7 @@ make
 ./build/ttyTimer
 ```
 
-Press `Ctrl+C` to quit.
+Press `q` to quit.
 
 ## Options
 

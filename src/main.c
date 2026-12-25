@@ -6,6 +6,8 @@
 #include <time.h>
 #include <signal.h>
 #include <unistd.h>
+#include <termios.h>
+#include <poll.h>
 
 //#include "ttyTime/ttyTime.h"
 #include "types/types.h"
@@ -19,7 +21,7 @@ const char *digits[11][5] = {
     {"#   #", "#   #", "#####", "    #", "    #"}, // 4
     {"#####", "#    ", "#####", "    #", "#####"}, // 5
     {"#####", "#    ", "#####", "#   #", "#####"}, // 6
-    {"#####", "    #", "   # ", "  #  ", "  #  "}, // 7
+    {"#####", "    #", "    #", "    #", "    #"}, // 7
     {"#####", "#   #", "#####", "#   #", "#####"}, // 8
     {"#####", "#   #", "#####", "    #", "#####"}, // 9
     {"     ", "  #  ", "     ", "  #  ", "     "}  // : (index 10)
@@ -95,6 +97,13 @@ int main(int argc, char **argv)
     u16 height = w.ws_row;
     u8 onBreak = 0;
 
+    //termios
+    struct termios old, raw;
+    tcgetattr(STDIN_FILENO, &old);
+    raw = old;
+    raw.c_lflag &= ~(ICANON | ECHO);
+    tcsetattr(STDIN_FILENO, TCSANOW, &raw);
+
     while (running) 
     {
         printf("\x1b[H"); //clear
@@ -122,12 +131,18 @@ int main(int argc, char **argv)
             printf("\x1b[38;2;%d;%d;%dm", cfg.r, cfg.g, cfg.b); //set color
             printf("\n%*s", (s32)left, "");
             for(u32 i = 0; i < 47; i++)
-            printf("%s", i < filled ? "█" : "▀");
+            printf("%s", i < filled ? "━" : "─");
             printf("\n\n%*s%s\n", (s32)left + 21, "", onBreak ? "BREAK" : "FOCUS");
             printf("\x1b[0m "); //reset color
         }
         fflush(stdout);
-        sleep(1);
+        //1 sec and options
+        struct pollfd in = { .fd = STDIN_FILENO, .events = POLLIN };
+        char key = 0;
+        if(poll(&in, 1, 1000) > 0 && read(STDIN_FILENO, &key, 1) == 1)
+        {
+            if(key == 'q') running = 0;
+        }
 
         if(!cfg.clockMode && timeLeftSec-- == 0) // switch focus -> break
         {
@@ -135,7 +150,7 @@ int main(int argc, char **argv)
             timeLeftSec = (onBreak ? cfg.breakMin : cfg.workMin) * 60;
         }
     }
-
+    tcsetattr(STDIN_FILENO, TCSANOW, &old); //termios quit
     printf("\x1b[?25h\x1b[?1049l"); //show cursor, leave alt screen
     return EXIT_SUCCESS;
 }
