@@ -122,7 +122,7 @@ int main(int argc, char **argv)
             printf("\x1b[38;2;%d;%d;%dm", cfg.r, cfg.g, cfg.b); //set color
             printf("\n%*s", (s32)left, "");
             for(u32 i = 0; i < 47; i++)
-            printf("%s", i < filled ? "━" : "─");
+            printf("%s", i < filled ? "█" : "▀");
             printf("\n\n%*s%s\n", (s32)left + 21, "", onBreak ? "BREAK" : "FOCUS");
             printf("\x1b[0m "); //reset color
         }
