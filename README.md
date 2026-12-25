@@ -13,7 +13,7 @@ A small Pomodoro timer and clock for the terminal, written in C.
 
 ## Get bin
 
-get build binarys from releases
+get build binarys from [releases](https://github.com/SimboMC/ttyTimer/releases/tag/v1.0)
 
 ## Build
 
