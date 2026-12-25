@@ -7,7 +7,9 @@ A small Pomodoro timer and clock for the terminal, written in C.
 - Clock mode to show the current time
 - Custom colors
 
+###in Clock Mode
 ![Clock](pics/Clock.png)
+###in Timer Mode
 ![Timer](pics/Timer.png)
 
 ## Build
