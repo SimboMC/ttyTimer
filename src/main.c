@@ -97,7 +97,7 @@ int main(int argc, char **argv)
 
     while (running) 
     {
-        printf("\x1b[H\x1b[2J"); //move 0 0  and clear
+        printf("\x1b[H"); //clear
 
         if(cfg.clockMode)
         {
@@ -113,11 +113,23 @@ int main(int argc, char **argv)
             u32 sec = timeLeftSec % 60;
 
             printClock(hour, min, sec, width, height, cfg);
+            
+            //line
+            u32 total = (onBreak ? cfg.breakMin : cfg.workMin) * 60;
+            u32 filled = (total - timeLeftSec) * 47 / total;
+            u32 left = width > 47 ? (width - 47) / 2 : 0;
+            
+            printf("\x1b[38;2;%d;%d;%dm", cfg.r, cfg.g, cfg.b); //set color
+            printf("\n%*s", (s32)left, "");
+            for(u32 i = 0; i < 47; i++)
+            printf("%s", i < filled ? "━" : "─");
+            printf("\n\n%*s%s\n", (s32)left + 21, "", onBreak ? "BREAK" : "FOCUS");
+            printf("\x1b[0m "); //reset color
         }
         fflush(stdout);
         sleep(1);
 
-        if(!cfg.clockMode && timeLeftSec-- == 0) // switch focus <-> break
+        if(!cfg.clockMode && timeLeftSec-- == 0) // switch focus -> break
         {
             onBreak = !onBreak;
             timeLeftSec = (onBreak ? cfg.breakMin : cfg.workMin) * 60;
