@@ -3,7 +3,7 @@ CFLAGS  = -Wall -Wextra -Werror -std=c11 -O2
 LDFLAGS =
 
 TARGET  = build/ttyTimer
-SRCS    = src/main.c
+SRCS    = src/main.c 
 
 all: $(TARGET)
 
