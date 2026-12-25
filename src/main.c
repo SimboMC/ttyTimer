@@ -147,6 +147,7 @@ int main(int argc, char **argv)
         if(!cfg.clockMode && timeLeftSec-- == 0) // switch focus -> break
         {
             onBreak = !onBreak;
+            printf("\a");
             timeLeftSec = (onBreak ? cfg.breakMin : cfg.workMin) * 60;
         }
     }
