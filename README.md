@@ -2,8 +2,7 @@
 
 A small Pomodoro timer and clock for the terminal, written in C.
 
-- Big block digits, centered in your terminal
-- Switches between focus and break, with a progress bar
+- centered Terminal Timer with focus and break times
 - Clock mode to show the current time
 - Custom colors
 
@@ -11,6 +10,10 @@ A small Pomodoro timer and clock for the terminal, written in C.
 ![Clock](pics/Clock.png)
 ### in Timer Mode
 ![Timer](pics/Timer.png)
+
+## Get bin
+
+get build binarys from releases
 
 ## Build
 
