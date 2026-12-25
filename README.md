@@ -42,8 +42,17 @@ Color names: `red`, `green`, `blue`, `gold`, `cyan`, `purple`, `white`.
 
 ## Examples
 
+build from source:
+
 ```sh
 ./build/ttyTimer -t 50 -b 10
 ./build/ttyTimer -c '#ff66aa'
-./build/ttyTimer -C -c cyan
+```
+
+with binarys from [releases](https://github.com/SimboMC/ttyTimer/releases/tag/v1.0)
+
+
+```sh
+.ttyTimer-linux-x86_64-v1.0 -t 25 -b 5 -c blue
+.ttyTimer-linux-x86_64-v1.0 -C -c red
 ```
